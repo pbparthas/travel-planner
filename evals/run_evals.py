@@ -117,7 +117,9 @@ def main() -> None:
     ap.add_argument("--no-judge", action="store_true")
     args = ap.parse_args()
 
-    anthropic_key = os.environ["ANTHROPIC_API_KEY"]
+    anthropic_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
+    if not anthropic_key:
+        sys.exit("ANTHROPIC_API_KEY is not set (add it under Settings → Secrets and variables → Actions).")
     youtube_key = os.getenv("YOUTUBE_API_KEY", "")
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M%S")
     os.makedirs(os.path.join(HERE, "runs"), exist_ok=True)
@@ -140,9 +142,9 @@ def main() -> None:
                     entry["judge"] = {"notes": f"judge failed: {exc}"}
         except Exception as exc:
             entry.update({"state": "error", "error": f"{type(exc).__name__}: {exc}", "checks": {"finished": False}})
-            if "usage limit" in str(exc).lower():
+            if "usage limit" in str(exc).lower() or "authentication" in str(exc).lower():
                 report["cases"].append(entry)
-                print("!! API spend limit reached; stopping", flush=True)
+                print("!! API key rejected or spend limit reached; stopping", flush=True)
                 break
         passed = all(entry.get("checks", {}).values())
         entry["passed"] = passed
