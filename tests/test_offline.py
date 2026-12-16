@@ -134,3 +134,27 @@ def test_over_budget_allowed_only_with_a_note():
     assert any("over the limit" in p for p in plan_problems(over, REQ))
     over["budget"]["note"] = "Hotels in peak season start at 10,000 a night."
     assert plan_problems(over, REQ) == []
+
+
+def test_geocode_falls_back_to_first_name(monkeypatch):
+    from planner.tools import weather
+
+    calls = []
+
+    class Resp:
+        def __init__(self, name):
+            self.name = name
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"results": [{"name": "Panaji"}]} if self.name == "Panaji" else {}
+
+    def fake_get(url, params=None, **kw):
+        calls.append(params["name"])
+        return Resp(params["name"])
+
+    monkeypatch.setattr(weather.requests, "get", fake_get)
+    assert weather.geocode("Panaji, Goa, India")["name"] == "Panaji"
+    assert calls == ["Panaji, Goa, India", "Panaji"]

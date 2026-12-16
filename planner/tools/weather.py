@@ -18,11 +18,19 @@ DAILY = "temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_p
 
 
 def geocode(place: str) -> dict | None:
-    resp = requests.get(GEOCODE_URL, params={"name": place, "count": 1, "language": "en"},
-                        headers=HEADERS, timeout=HTTP_TIMEOUT)
-    resp.raise_for_status()
-    results = resp.json().get("results") or []
-    return results[0] if results else None
+    """Open-Meteo matches one place name, so "Panaji, Goa, India" is tried whole, then as "Panaji"."""
+    names = [place.strip()]
+    first = place.split(",")[0].strip()
+    if first and first != names[0]:
+        names.append(first)
+    for name in names:
+        resp = requests.get(GEOCODE_URL, params={"name": name, "count": 1, "language": "en"},
+                            headers=HEADERS, timeout=HTTP_TIMEOUT)
+        resp.raise_for_status()
+        results = resp.json().get("results") or []
+        if results:
+            return results[0]
+    return None
 
 
 @tool

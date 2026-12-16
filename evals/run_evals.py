@@ -73,7 +73,7 @@ def playlists_exist(plan: dict, youtube_key: str) -> tuple[bool, str]:
     if not ids:
         return False, "no playlist ids"
     if not youtube_key:
-        return True, "not verified (no YouTube key)"
+        return False, "not verified: no YouTube key, so links can't be checked"
     resp = requests.get("https://www.googleapis.com/youtube/v3/playlists",
                         params={"part": "id", "id": ",".join(ids), "key": youtube_key}, timeout=20)
     resp.raise_for_status()
@@ -102,12 +102,18 @@ def judge(case: dict, request: TripRequest, plan: dict, api_key: str) -> dict:
     import litellm
 
     resp = litellm.completion(
-        model=config.JUDGE_MODEL, api_key=api_key, max_tokens=400,
+        model=config.JUDGE_MODEL, api_key=api_key, max_tokens=2000,
         messages=[{"role": "user", "content": JUDGE_PROMPT.format(request=request.to_task(), plan=plan_to_markdown(plan))}],
     )
-    text = resp.choices[0].message.content or ""
+    msg = resp.choices[0].message
+    text = msg.content if isinstance(msg.content, str) else ""
+    if not text and isinstance(msg.content, list):
+        text = " ".join(str(b.get("text", "")) for b in msg.content if isinstance(b, dict))
     m = re.search(r"\{.*\}", text, re.DOTALL)
-    return json.loads(m.group(0)) if m else {"notes": f"unparseable judge reply: {text[:200]}"}
+    if not m:
+        finish = getattr(resp.choices[0], "finish_reason", "?")
+        return {"notes": f"unparseable judge reply (finish_reason={finish}): {text[:200]!r}"}
+    return json.loads(m.group(0))
 
 
 def main() -> None:

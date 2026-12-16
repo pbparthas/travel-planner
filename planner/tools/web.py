@@ -27,6 +27,15 @@ class WebSearch(Tool):
         self._model = model
 
     def forward(self, query: str) -> str:
+        last = ""
+        for _ in range(2):  # the search model occasionally ends with only search blocks and no text
+            text = self._search(query)
+            if not text.startswith("Error: empty"):
+                return text
+            last = text
+        return last
+
+    def _search(self, query: str) -> str:
         import litellm
 
         try:
@@ -42,7 +51,7 @@ class WebSearch(Tool):
                         "search returned; do not add facts from memory."
                     ),
                 }],
-                max_tokens=1200,
+                max_tokens=2000,
             )
             return truncate(resp.choices[0].message.content or "Error: empty search result")
         except Exception as exc:
