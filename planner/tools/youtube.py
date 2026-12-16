@@ -10,13 +10,14 @@ from planner.config import HEADERS, HTTP_TIMEOUT
 
 SEARCH_URL = "https://www.googleapis.com/youtube/v3/search"
 PLAYLISTS_URL = "https://www.googleapis.com/youtube/v3/playlists"
+ITEMS_URL = "https://www.googleapis.com/youtube/v3/playlistItems"
 
 
 class YouTubePlaylistSearch(Tool):
     name = "youtube_playlist_search"
     description = (
         "Search YouTube for existing public playlists. Returns up to 8 playlists with title, channel, number of "
-        "videos, date created and URL. Write queries the way people title playlists, e.g. "
+        "videos, date created, URL and the first few song titles (use them to check language, genre and explicit tags). Write queries the way people title playlists, e.g. "
         "'relaxing malayalam road trip songs' or 'tamil new songs 2026'."
     )
     inputs = {
@@ -45,7 +46,8 @@ class YouTubePlaylistSearch(Tool):
                                                           "key": self._key}, headers=HEADERS, timeout=HTTP_TIMEOUT)
             details.raise_for_status()
             info = {p["id"]: p for p in details.json().get("items", [])}
-            return format_playlists(ids, info)
+            samples = {pid: self._sample_titles(pid) for pid in ids[:6]}
+            return format_playlists(ids, info, samples)
         except requests.HTTPError as exc:
             code = exc.response.status_code if exc.response is not None else "?"
             if code == 403:
@@ -55,7 +57,18 @@ class YouTubePlaylistSearch(Tool):
             return f"Error: YouTube search failed ({type(exc).__name__}: {exc})"
 
 
-def format_playlists(ids: list[str], info: dict) -> str:
+    def _sample_titles(self, playlist_id: str, n: int = 8) -> list[str]:
+        """First few song titles (1 quota unit), so the agent can check language, genre and explicit tags."""
+        try:
+            resp = requests.get(ITEMS_URL, params={"part": "snippet", "playlistId": playlist_id, "maxResults": n,
+                                                   "key": self._key}, headers=HEADERS, timeout=HTTP_TIMEOUT)
+            resp.raise_for_status()
+            return [i["snippet"]["title"] for i in resp.json().get("items", []) if i.get("snippet", {}).get("title")]
+        except Exception:
+            return []
+
+
+def format_playlists(ids: list[str], info: dict, samples: dict | None = None) -> str:
     lines = []
     for n, pid in enumerate(ids, 1):
         p = info.get(pid)
@@ -66,4 +79,7 @@ def format_playlists(ids: list[str], info: dict) -> str:
             f"{n}. {sn.get('title')} — channel: {sn.get('channelTitle')} — {cd.get('itemCount', '?')} videos — "
             f"created {str(sn.get('publishedAt', ''))[:10]} — https://www.youtube.com/playlist?list={pid}"
         )
+        titles = (samples or {}).get(pid) or []
+        if titles:
+            lines.append("   first songs: " + " | ".join(t[:70] for t in titles))
     return "\n".join(lines) if lines else "No playlist details returned."

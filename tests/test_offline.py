@@ -74,7 +74,8 @@ def test_playlist_formatting():
 
     info = {"PL1234567890": {"snippet": {"title": "Chill", "channelTitle": "Label", "publishedAt": "2026-05-01T00:00:00Z"},
                              "contentDetails": {"itemCount": 40}}}
-    out = format_playlists(["PL1234567890"], info)
+    out = format_playlists(["PL1234567890"], info, {"PL1234567890": ["Song A (Official)", "Song B"]})
+    assert "first songs: Song A (Official) | Song B" in out
     assert "Chill — channel: Label — 40 videos — created 2026-05-01" in out
     assert "https://www.youtube.com/playlist?list=PL1234567890" in out
 

@@ -34,6 +34,13 @@ Work like this:
    }
 Rules: only include places and playlists your tools actually returned; never invent URLs, prices or opening
 hours. Say "approx." for estimated costs. Keep the plan readable and practical.
+- Pace: a relaxed or family trip has at most 3 main stops a day, no long drive on the same day as a full
+  day of sightseeing, and a light arrival and departure day. Respect any limit you state yourself.
+- Weather: if get_weather says "Typical weather (same dates last year)", call it typical, never a forecast,
+  and don't promise "no rain".
+- Budget: every paid item in the days (entry fees, boats, rentals, deposits, drinks, taxis) must appear in
+  the budget items; say what is excluded (e.g. flights) in budget["note"] when the budget may not cover it.
+- Don't contradict yourself: if a fee or opening is unconfirmed, don't call it "free" or "open" elsewhere.
 """
 
 RESEARCH_DESCRIPTION = (
@@ -52,12 +59,16 @@ PLAYLIST_DESCRIPTION = (
     "content preference and the trip segments. Returns 2-4 real YouTube playlists with URLs and why each fits."
 )
 PLAYLIST_INSTRUCTIONS = """You pick existing YouTube playlists for a trip.
-- Turn the request into 2-4 playlist searches the way people title playlists (language + mood + occasion,
-  e.g. "malayalam melody road trip songs", "lofi beach evening chill"). Add the year for "new songs".
-- Choose the best 2-4: title/description match the mood and language, at least 15 videos, official or
-  well-known channels preferred, no spam. Match each to a trip segment.
-- If the user asked to avoid explicit content, use safe_search=True and skip playlists whose titles suggest
-  explicit songs (best effort; say so).
+- Cover EVERY requested language and EVERY requested genre: at least one playlist per language, and make
+  sure each named genre (e.g. rock, EDM, folk, 90s) appears in at least one pick. Search separately for each.
+- Write searches the way people title playlists (language + genre + mood/occasion, e.g. "malayalam melody
+  road trip songs", "hindi indie rock playlist"). Add the year for "new songs".
+- Check each candidate's first song titles: they must actually be in that language and genre (an
+  instrumental list doesn't count as a vocal language pick unless "Instrumental" was asked for).
+- Choose 2-4 (up to 5 if many languages): at least 15 videos, official or well-known channels preferred, no
+  spam. Match each to a trip segment. If no good playlist exists for a language or genre, say so plainly.
+- If the user asked to avoid explicit content, use safe_search=True, skip playlists whose titles or first
+  songs carry "explicit", "uncensored" or similar, and say the check is based on titles only.
 - Return each playlist exactly as the tool gave it: title, channel, video count, URL, plus one line on why it
   fits. Never invent a playlist or URL."""
 
