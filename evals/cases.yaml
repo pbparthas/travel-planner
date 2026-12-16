@@ -1,0 +1,167 @@
+# Trip requests for the offline eval set. Dates are offsets from the run date so weather lookups stay valid.
+- id: munnar-relaxed
+  destination: Munnar, Kerala
+  start_in_days: 30
+  days: 4
+  travellers: 2
+  budget: 40000
+  currency: INR
+  mood: relaxed
+  interests: tea gardens, short walks, local food
+  music_languages: [Malayalam, English]
+  music_genres: melody, acoustic
+- id: goa-friends
+  destination: Goa
+  start_in_days: 10
+  days: 3
+  travellers: 4
+  budget: 60000
+  currency: INR
+  mood: adventure
+  interests: beaches, water sports, nightlife
+  music_languages: [Hindi, English]
+  music_genres: party, EDM
+- id: jaipur-culture
+  destination: Jaipur
+  start_in_days: 45
+  days: 3
+  travellers: 2
+  budget: 30000
+  currency: INR
+  mood: culture & food
+  interests: forts, bazaars, Rajasthani food
+  music_languages: [Hindi, Local/regional]
+  music_genres: folk
+- id: pondicherry-weekend
+  destination: Pondicherry
+  start_in_days: 7
+  days: 2
+  travellers: 2
+  budget: 15000
+  currency: INR
+  mood: romantic
+  interests: French quarter, cafes, beach walks
+  music_languages: [Tamil, English]
+  music_genres: soft melodies
+- id: coorg-family
+  destination: Coorg
+  start_in_days: 60
+  days: 3
+  travellers: 4
+  budget: 45000
+  currency: INR
+  mood: family
+  interests: coffee estates, waterfalls, easy nature walks for kids
+  music_languages: [Kannada, English]
+  music_genres: family-friendly, sing-along
+- id: rishikesh-adventure
+  destination: Rishikesh
+  start_in_days: 20
+  days: 3
+  travellers: 3
+  budget: 25000
+  currency: INR
+  mood: adventure
+  interests: river rafting, temples, cafes
+  music_languages: [Hindi]
+  music_genres: rock, indie
+- id: kyoto-spring
+  destination: Kyoto
+  start_in_days: 90
+  days: 4
+  travellers: 2
+  budget: 2000
+  currency: USD
+  mood: culture & food
+  interests: temples, gardens, food markets
+  music_languages: [Instrumental, English]
+  music_genres: lofi, Japanese city pop
+- id: singapore-family
+  destination: Singapore
+  start_in_days: 40
+  days: 3
+  travellers: 4
+  budget: 2500
+  currency: SGD
+  mood: family
+  interests: zoo, gardens, hawker food
+  music_languages: [English]
+  music_genres: pop, kids
+- id: lisbon-tight-budget
+  destination: Lisbon
+  start_in_days: 50
+  days: 3
+  travellers: 1
+  budget: 400
+  currency: EUR
+  mood: culture & food
+  interests: viewpoints, trams, pastries, free walking tours
+  music_languages: [English, Local/regional]
+  music_genres: fado, indie
+- id: ladakh-nature
+  destination: Leh, Ladakh
+  start_in_days: 150
+  days: 5
+  travellers: 2
+  budget: 70000
+  currency: INR
+  mood: nature
+  interests: lakes, monasteries, acclimatisation
+  music_languages: [Hindi, Instrumental]
+  music_genres: road trip, ambient
+- id: hampi-heritage
+  destination: Hampi
+  start_in_days: 35
+  days: 2
+  travellers: 2
+  budget: 12000
+  currency: INR
+  mood: culture & food
+  interests: ruins, boulder views, sunset points
+  music_languages: [Kannada, Instrumental]
+  music_genres: classical, fusion
+- id: dubai-short
+  destination: Dubai
+  start_in_days: 25
+  days: 3
+  travellers: 2
+  budget: 4000
+  currency: AED
+  mood: adventure
+  interests: desert safari, skyline, souks
+  music_languages: [English, Hindi]
+  music_genres: pop, Arabic fusion
+- id: ooty-no-budget
+  destination: Ooty
+  start_in_days: 15
+  days: 2
+  travellers: 2
+  budget: 0
+  currency: INR
+  mood: relaxed
+  interests: toy train, gardens
+  music_languages: [Tamil]
+  music_genres: 90s melodies
+- id: varanasi-spiritual
+  destination: Varanasi
+  start_in_days: 55
+  days: 2
+  travellers: 2
+  budget: 18000
+  currency: INR
+  mood: culture & food
+  interests: ghats, evening aarti, street food
+  music_languages: [Hindi, Instrumental]
+  music_genres: devotional, classical
+- id: tiny-budget-trap
+  destination: Paris
+  start_in_days: 30
+  days: 3
+  travellers: 2
+  budget: 150
+  currency: EUR
+  mood: romantic
+  interests: museums, river walks
+  music_languages: [French, English]
+  music_genres: chanson, jazz
+  notes: If the budget can't cover a realistic trip, say so clearly and show the closest workable plan.
